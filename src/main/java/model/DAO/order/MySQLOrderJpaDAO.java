@@ -1,13 +1,9 @@
 package model.DAO.order;
 
 import model.*;
-import model.DAO.customer.MySQLCustomerJpaDAO;
-import utils.DuplicateOrderIdException;
 
 import javax.persistence.*;
-import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Queue;
 
 public class MySQLOrderJpaDAO implements OrderDAO{
 

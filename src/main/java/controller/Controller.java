@@ -1,7 +1,6 @@
 package controller;
+import javafx.fxml.FXML;
 import model.Data;
-
-import java.time.LocalDate;
 
 public class Controller
 {
@@ -16,5 +15,20 @@ public class Controller
     public Controller()
     {
         data = new Data();
+    }
+
+    @FXML
+    protected void handleItems() {
+
+    }
+
+    @FXML
+    protected void handleCustomers() {
+
+    }
+
+    @FXML
+    protected void handleOrders() {
+
     }
 }

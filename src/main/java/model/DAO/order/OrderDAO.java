@@ -1,7 +1,6 @@
 package model.DAO.order;
 
 import model.Customer;
-import model.Item;
 import model.Order;
 
 import java.util.List;

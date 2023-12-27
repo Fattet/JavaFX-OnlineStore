@@ -1,12 +1,10 @@
 package model;
 
 import javax.persistence.*;
-import org.hibernate.annotations.GenericGenerator;
+
 import utils.DuplicateOrderIdException;
 
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
-import java.util.Date;
 import java.util.UUID;
 
 @Entity

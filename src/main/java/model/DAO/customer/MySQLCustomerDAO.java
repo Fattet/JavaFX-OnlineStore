@@ -1,7 +1,6 @@
 package model.DAO.customer;
 
 import model.Customer;
-import model.DAO.customer.CustomerDAO;
 import model.PremiumCustomer;
 import model.StandardCustomer;
 import utils.ConnectDB;
