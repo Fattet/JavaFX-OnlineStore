@@ -183,6 +183,15 @@ public class GestionOS
 
         stage.setScene(newScene);
     }
+
+    @FXML
+    public void onClickComebackScene(ActionEvent event) throws IOException{
+        FXMLLoader fxmlLoader = new FXMLLoader(OnlineStore.class.getResource("main-menu-view.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 640, 480);
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setTitle(" Menú principal - OnlineStore");
+        stage.setScene(scene);
+    }
     @FXML
     public void handleAddItem(ActionEvent actionEvent) {
 

@@ -4,14 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8a3faa8d-8936-48be-b29a-ad92afc366fc" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_28_12_2023_11_29__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_28_12_2023_11_29__Changes_.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_28_12_2023_12_36__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_28_12_2023_12_36__Changes_.xml" afterDir="false" />
+    <list default="true" id="8a3faa8d-8936-48be-b29a-ad92afc366fc" name="Changes" comment="Merge branch 'develop' of https://github.com/crobledor92/JavaFX-H2CN into develop&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml&#10;#&#9;src/main/java/controller/Controller.java&#10;#&#9;src/main/java/controller/ItemController.java&#10;#&#9;src/main/resources/view/item-menu-view.fxml">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/Item.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Item.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/view/GestionOS.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/GestionOS.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/view/customer-menu.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/customer-menu.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/view/item-menu-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/item-menu-view.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/view/main-menu-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/main-menu-view.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
