@@ -5,11 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8a3faa8d-8936-48be-b29a-ad92afc366fc" name="Changes" comment="Merge branch 'develop' of https://github.com/crobledor92/JavaFX-H2CN into develop&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml&#10;#&#9;src/main/java/controller/Controller.java&#10;#&#9;src/main/java/controller/ItemController.java&#10;#&#9;src/main/resources/view/item-menu-view.fxml">
+      <change afterPath="$PROJECT_DIR$/src/main/resources/view/item-form.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/view/GestionOS.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/GestionOS.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/view/customer-menu.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/customer-menu.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/view/item-menu-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/item-menu-view.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/view/main-menu-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/main-menu-view.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,6 +29,9 @@
   </component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 4

@@ -16,6 +16,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import model.Customer;
@@ -193,7 +194,42 @@ public class GestionOS
         stage.setScene(scene);
     }
     @FXML
-    public void handleAddItem(ActionEvent actionEvent) {
+    private TextField code;
+
+    @FXML
+    private TextField description;
+
+    @FXML
+    private TextField priceField;
+
+    @FXML
+    private TextField shippingCostField;
+
+    @FXML
+    private TextField prepTimeField;
+    @FXML
+    public void handleAddItem(ActionEvent actionEvent) throws IOException {
+        switchScene(actionEvent, "/view/item-form.fxml");
+        try {
+        String itemCode = code.getText();
+        String itemDescription = description.getText();
+        float itemPrice = Float.parseFloat(priceField.getText());
+        float itemShippingCost = Float.parseFloat(shippingCostField.getText());
+        int itemPrepTime = Integer.parseInt(prepTimeField.getText());
+        controller.getData().saveItem(itemCode, itemDescription, itemPrice, itemShippingCost, itemPrepTime);
+        System.out.println("Articulo añadido con éxito");
+        } catch (NumberFormatException e) {
+            System.out.println("Error al convertir datos a números.");
+            // Manejar el error de conversión
+        } catch (Exception e) {
+            System.out.println("Error inesperado: " + e.getMessage());
+
+        }
+
+    }
+
+    public void onClickSwitchItemScene(ActionEvent event) throws IOException {
+        switchScene(event, "/view/item-menu-view.fxml");
 
     }
     @FXML
@@ -207,7 +243,6 @@ public class GestionOS
 
         StackPane root = new StackPane();
         root.getChildren().add(listView);
-        //FXMLLoader fxmlLoader = new FXMLLoader(OnlineStore.class.getResource("main-menu-view.fxml"));
         Scene scene = new Scene(root, 640, 480);
         Stage stage = new Stage();
         stage.setTitle(" Lista de artículos ");
