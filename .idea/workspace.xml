@@ -5,24 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8a3faa8d-8936-48be-b29a-ad92afc366fc" name="Changes" comment="">
-<!--<<<<<<< HEAD-->
-      <change afterPath="$PROJECT_DIR$/src/main/resources/view/customer-menu.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/controller/Controller.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controller/Controller.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/ItemController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/view/item-menu-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/item-menu-view.fxml" afterDir="false" />
-<!--=======
-      <change afterPath="$PROJECT_DIR$/src/main/java/controller/MainController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/controller/item-menu-view.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/Controller.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/ItemController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controller/ItemController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/view/GestionOS.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/GestionOS.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/OnlineStore.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/OnlineStore.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/view/item-menu-view.fxml" beforeDir="false" />
->>>>>>> 0593f19ad4c85b568f785fde7cf768aabcea8dc4-->
+      <change beforePath="$PROJECT_DIR$/src/main/resources/controller/item-menu-view.fxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/view/item-menu-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/item-menu-view.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/view/main-menu-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/main-menu-view.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />

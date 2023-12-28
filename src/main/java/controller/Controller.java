@@ -17,8 +17,6 @@ import java.io.IOException;
 public class Controller
 {
     private Data data;
-    @FXML
-    private VBox root;
 
     public Data getData()
     {

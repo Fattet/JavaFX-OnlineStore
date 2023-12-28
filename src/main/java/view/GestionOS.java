@@ -1,5 +1,6 @@
 package view;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Arrays;
@@ -7,6 +8,13 @@ import java.util.Objects;
 import java.util.Scanner;
 
 import controller.Controller;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 import model.Customer;
 import model.Item;
 import model.Order;
@@ -147,6 +155,43 @@ public class GestionOS
         } while (!leave);
     }
 
+    @FXML
+    protected void handleItems(ActionEvent event) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/view/item-menu-view.fxml"));
+        Parent newRoot = fxmlLoader.load();
+
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        Scene newScene = new Scene(newRoot, 640, 480);
+
+        stage.setScene(newScene);
+    }
+
+    @FXML
+    protected void handleCustomers(ActionEvent event) throws IOException{
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/view/customer-menu.fxml"));
+        Parent newRoot = fxmlLoader.load();
+
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        Scene newScene = new Scene(newRoot, 640, 480);
+
+        stage.setScene(newScene);
+    }
+
+    @FXML
+    protected void handleOrders() {
+    }
+
+    public void handleAddItem(ActionEvent actionEvent) {
+    }
+
+    public void getItems(ActionEvent actionEvent) {
+    }
+
+    public void addCustomer(ActionEvent event) {
+    }
+
+    public void showCustomers(ActionEvent event) {
+    }
 
     char askManagement() {
         String input;
