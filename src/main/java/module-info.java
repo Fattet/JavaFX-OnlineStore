@@ -12,5 +12,5 @@ module h2cn.javafxh2cn {
     opens view to javafx.fxml;
     opens controller to javafx.fxml;
     exports view;
-
+    exports controller;
 }
