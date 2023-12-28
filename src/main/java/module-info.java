@@ -8,7 +8,7 @@ module h2cn.javafxh2cn {
     requires java.sql;
     requires java.persistence;
     requires org.hibernate.orm.core;
-
+    opens model to org.hibernate.orm.core;
     opens view to javafx.fxml;
     opens controller to javafx.fxml;
     exports view;

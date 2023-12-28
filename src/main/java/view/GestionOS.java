@@ -8,12 +8,15 @@ import java.util.Objects;
 import java.util.Scanner;
 
 import controller.Controller;
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.ListView;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import model.Customer;
 import model.Item;
@@ -157,34 +160,50 @@ public class GestionOS
 
     @FXML
     protected void handleItems(ActionEvent event) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/view/item-menu-view.fxml"));
-        Parent newRoot = fxmlLoader.load();
+        switchScene(event, "/view/item-menu-view.fxml");
 
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        Scene newScene = new Scene(newRoot, 640, 480);
-
-        stage.setScene(newScene);
     }
 
     @FXML
     protected void handleCustomers(ActionEvent event) throws IOException{
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/view/customer-menu.fxml"));
-        Parent newRoot = fxmlLoader.load();
-
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        Scene newScene = new Scene(newRoot, 640, 480);
-
-        stage.setScene(newScene);
+        switchScene(event, "/view/customer-menu.fxml");
     }
 
     @FXML
     protected void handleOrders() {
     }
 
-    public void handleAddItem(ActionEvent actionEvent) {
-    }
+    @FXML
+    protected void switchScene(ActionEvent event, String fxml) throws IOException{
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(fxml));
+        Parent newRoot = fxmlLoader.load();
 
-    public void getItems(ActionEvent actionEvent) {
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        Scene newScene = new Scene(newRoot, 640, 480);
+
+        stage.setScene(newScene);
+    }
+    @FXML
+    public void handleAddItem(ActionEvent actionEvent) {
+
+    }
+    @FXML
+    public void onClickListItemsButton(ActionEvent actionEvent) throws IOException{
+        List<Item> itemList = controller.getData().getItemList();
+        List<String> itemStringList = new ArrayList<>();
+        for (Item item: itemList) {
+            itemStringList.add(item.toString());
+        }
+        ListView<String> listView = new ListView<String>(FXCollections.observableArrayList(itemStringList));
+
+        StackPane root = new StackPane();
+        root.getChildren().add(listView);
+        //FXMLLoader fxmlLoader = new FXMLLoader(OnlineStore.class.getResource("main-menu-view.fxml"));
+        Scene scene = new Scene(root, 640, 480);
+        Stage stage = new Stage();
+        stage.setTitle(" Lista de artículos ");
+        stage.setScene(scene);
+        stage.show();
     }
 
     public void addCustomer(ActionEvent event) {

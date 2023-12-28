@@ -15,7 +15,7 @@
 
 
     <Button fx:id="itemAddButton" text="Añadir Artículo" onAction="#handleAddItem"/>
-    <Button fx:id="getItemButton" text="Mostrar todos los artículos" onAction="#getItems"/>
+    <Button fx:id="getItemButton" text="Mostrar todos los artículos" onAction="#onClickListItemsButton"/>
 
     <!-- Otros nodos y controles en tu escena actual -->
 

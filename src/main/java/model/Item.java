@@ -94,8 +94,7 @@ public class Item
     @Override
     public String toString()
     {
-        return '\n' + "<------------Item------------->" + '\n' +
-                "code: " + code + '\n' +
+        return  "code: " + code + '\n' +
                 "description: " + description + '\n' +
                 "price: " + price + '\n' +
                 "shippingCost: " + shippingCost + '\n' +
