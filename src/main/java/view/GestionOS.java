@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.Objects;
 import java.util.Scanner;
 
-import controller.Controller;
+import controller.MainController;
 import model.Customer;
 import model.Item;
 import model.Order;
@@ -18,7 +18,7 @@ public class GestionOS
 
     Scanner keyboard = new Scanner(System.in);
 
-    Controller controller = new Controller();
+    MainController controller = new MainController();
 
 
     /**
