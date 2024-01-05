@@ -13,11 +13,9 @@
     <Label text="Opciones para los Clientes" />
     <Button fx:id="customerAddButton" onAction="#handleAddCustomer" text="Añadir cliente" />
     <Button fx:id="getCustomerButton" onAction="#onClickListCustomerButton" text="Mostrar Clientes" />
+    <Button fx:id="getStdCustomerButton" onAction="#onClickListStdCustomerButton" text="Mostrar Clientes Estándar" />
+    <Button fx:id="getPremiumCustomerButton" onAction="#onClickListPremiumCustomerButton" text="Mostrar Clientes Premium" />
     <AnchorPane>
         <Button fx:id="comebackButton" layoutX="90.0" onAction="#onClickComebackScene" text="Volver" AnchorPane.rightAnchor="0.0"/>
     </AnchorPane>
-
-
-
-
 </VBox>

@@ -17,8 +17,4 @@
     <AnchorPane>
         <Button fx:id="comebackButton" layoutX="108.0" onAction="#onClickComebackScene" text="Volver" AnchorPane.rightAnchor="0.0" />
     </AnchorPane>
-
-
-    <!-- Otros nodos y controles en tu escena actual -->
-
 </VBox>

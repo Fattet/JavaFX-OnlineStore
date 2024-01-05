@@ -86,9 +86,7 @@ public class GestionOS
                             if (customerList.isEmpty()) {
                                 System.out.println("\nNo se han encontrado clientes");
                             } else {
-                                System.out.println("\n<------------Lista de Clientes------------->");
                                 System.out.println(customerList);
-                                System.out.println("<----------------------------->");
                             }
                             break;
                         case '3':
@@ -275,10 +273,13 @@ public class GestionOS
             String customerNif = nif.getText();
             String customerEmail = email.getText();
             String customerType = type.getValue();
-            if (customerType == "Premium") {
-                controller.getData().saveCustomer(customerName, customerAddress, customerNif, customerEmail, false);
-            } else {
+
+            if (customerType.equals("Premium")) {
+                System.out.println("Entra en el premium");
                 controller.getData().saveCustomer(customerName, customerAddress, customerNif, customerEmail, true);
+            } else {
+                System.out.println("Entra en el std");
+                controller.getData().saveCustomer(customerName, customerAddress, customerNif, customerEmail, false);
             }
             System.out.println("Cliente añadido con éxito");
         } catch (NumberFormatException e) {
