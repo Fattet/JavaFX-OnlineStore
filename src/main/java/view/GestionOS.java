@@ -16,12 +16,14 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.ListView;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import model.Customer;
 import model.Item;
 import model.Order;
+import org.hibernate.engine.spi.ActionQueue;
 import utils.DuplicateOrderIdException;
 import utils.ValueIsEmptyException;
 
@@ -171,7 +173,8 @@ public class GestionOS
     }
 
     @FXML
-    protected void handleOrders() {
+    protected void handleOrders(ActionEvent event) throws IOException {
+        switchScene(event, "/view/order-menu.fxml");
     }
 
     @FXML
@@ -250,10 +253,187 @@ public class GestionOS
         stage.show();
     }
 
-    public void addCustomer(ActionEvent event) {
+    @FXML
+    private TextField customerEmailField;
+
+    @FXML
+    private TextField itemCodeField;
+
+    @FXML
+    private TextField orderQuantityField;
+
+    @FXML
+    public void handleAddOrder(ActionEvent actionEvent) throws IOException {
+
+        switchScene(actionEvent, "/view/order-form.fxml");
+        try {
+            String customerEmail = customerEmailField.getText();
+            String itemCode = itemCodeField.getText();
+            int quantity = Integer.parseInt(orderQuantityField.getText());
+
+
+            Customer customer = getCustomerByEmail(customerEmail);
+            Item item = getItemByCode(itemCode);
+
+
+            controller.getData().saveOrder(customer, item, quantity);
+
+            System.out.println("Pedido añadido con éxito");
+        } catch (NumberFormatException e) {
+            System.out.println("Error al convertir datos a números.");
+            // Manejar el error de conversión
+        } catch (Exception e) {
+            System.out.println("Error inesperado: " + e.getMessage());
+        }
+    }
+
+    public Customer getCustomerByEmail(String email){
+        List<Customer> customerList = controller.getData().getCustomerList();
+        for(Customer customer : customerList){
+            if(customer.getEmail().equalsIgnoreCase(email)){
+                return customer;
+            }
+        }
+        return null;
+    }
+
+    public Item getItemByCode(String code){
+        List<Item> itemList = controller.getData().getItemList();
+        for(Item item : itemList){
+            if(item.getCode().equalsIgnoreCase(code)){
+                return item;
+            }
+        }
+
+        return null;
     }
 
     public void showCustomers(ActionEvent event) {
+
+
+    }
+
+
+
+    public void onClickGetPendingOrdersButton(ActionEvent event){
+        List<Order> orderList = controller.getData().getOrdersList();
+        List<String> orderStringList = new ArrayList<>();
+
+        for(Order order : orderList){
+            if(!order.orderIsSent()){
+                orderStringList.add(order.toString());
+            }
+        }
+        ListView<String> listView = new ListView<String>(FXCollections.observableArrayList(orderStringList));
+
+        StackPane root = new StackPane();
+        root.getChildren().add(listView);
+        Scene scene = new Scene(root, 640, 480);
+        Stage stage = new Stage();
+        stage.setTitle(" Lista de pedidos pendientes ");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    public void onClickGetSentOrdersButton(ActionEvent event){
+        List<Order> orderList = controller.getData().getOrdersList();
+        List<String> orderStringList = new ArrayList<>();
+
+        for(Order order : orderList){
+            if(order.orderIsSent()){
+                orderStringList.add(order.toString());
+            }
+        }
+        ListView<String> listView = new ListView<String>(FXCollections.observableArrayList(orderStringList));
+
+        StackPane root = new StackPane();
+        root.getChildren().add(listView);
+        Scene scene = new Scene(root, 640, 480);
+        Stage stage = new Stage();
+        stage.setTitle(" Lista de pedidos pendientes ");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    public void onClickListOrdersButton(ActionEvent event){
+        List<Order> orderList = controller.getData().getOrdersList();
+        List<String> orderStringList = new ArrayList<>();
+        for(Order orders :orderList){
+            orderStringList.add(orders.toString());
+        }
+        ListView<String> listView = new ListView<String>(FXCollections.observableArrayList(orderStringList));
+        StackPane root = new StackPane();
+        root.getChildren().add(listView);
+        Scene scene = new Scene(root, 640, 480);
+        Stage stage = new Stage();
+        stage.setTitle(" Lista de Pedidos ");
+        stage.setScene(scene);
+        stage.show();
+
+    }
+
+    public void switchListOrdersbyCustomerScene(ActionEvent event) throws IOException {
+        switchScene(event, "/view/order-by-customer.fxml");
+    }
+
+    @FXML
+    private TextArea ordersTextArea;
+
+    @FXML
+    public void onClickListOrdersByCustomerButton(ActionEvent event) {
+        String email = code.getText();
+        List<Order> orderList = controller.getData().getOrdersList();
+        StringBuilder ordersStringBuilder = new StringBuilder();
+
+        for (Order order : orderList) {
+            if (order.getCustomer().getEmail().equalsIgnoreCase(email)) {
+                ordersStringBuilder.append(order.toString()).append("\n");
+            }
+        }
+        ListView<String> listView = new ListView<String>(FXCollections.observableArrayList(ordersStringBuilder.toString()));
+
+        //Muestra los pedidos en el area especificada con TextArea
+        ordersTextArea.setText(String.valueOf(listView));
+    }
+
+    public void switchListPendingOrdersbyCustomerScene(ActionEvent event) throws IOException {
+        switchScene(event, "/view/pending-orders-by-customer.fxml");
+    }
+    public void onClickListPendingOrdersByCustomerButton(ActionEvent event){
+        String email = code.getText();
+        //Customer customerEmail = getCustomerByEmail(email);
+        List<Order> orderList = controller.getData().getOrdersList();
+        StringBuilder orderStringBuilder = new StringBuilder();
+
+        for (Order order : orderList){
+            if(!order.orderIsSent() && order.getCustomer().getEmail().equalsIgnoreCase(email)){
+                orderStringBuilder.append(order.toString()).append("\n");
+            }
+        }
+        ordersTextArea.setText(orderStringBuilder.toString());
+    }
+
+public void switchListSentOrdersByCustomerScene(ActionEvent event) throws IOException {
+    switchScene(event, "/view/sent-orders-by-customer.fxml");
+}
+
+   public void onClickListSentOrdersByCustomerButton(ActionEvent event){
+       String email = code.getText();
+       //Customer customerEmail = getCustomerByEmail(email);
+       List<Order> orderList = controller.getData().getOrdersList();
+       StringBuilder orderStringBuilder = new StringBuilder();
+
+       for (Order order : orderList){
+           if(order.orderIsSent() && order.getCustomer().getEmail().equalsIgnoreCase(email)){
+               orderStringBuilder.append(order.toString()).append("\n");
+           }
+       }
+       ordersTextArea.setText(orderStringBuilder.toString());
+   }
+
+    public void onClickComebackSceneOrders(ActionEvent event) throws IOException {
+        switchScene(event, "/view/order-menu.fxml");
+
     }
 
     char askManagement() {
