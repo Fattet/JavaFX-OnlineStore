@@ -24,6 +24,8 @@ import model.Item;
 import model.Order;
 import utils.DuplicateOrderIdException;
 import utils.ValueIsEmptyException;
+import javafx.scene.control.ComboBox;
+
 
 public class GestionOS
 {
@@ -246,6 +248,68 @@ public class GestionOS
         Scene scene = new Scene(root, 640, 480);
         Stage stage = new Stage();
         stage.setTitle(" Lista de artículos ");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    @FXML
+    private TextField name;
+
+    @FXML
+    private TextField address;
+
+    @FXML
+    private TextField nif;
+
+    @FXML
+    private TextField email;
+
+    @FXML
+    private ComboBox<String> type;
+    @FXML
+    public void handleAddCustomer(ActionEvent actionEvent) throws IOException {
+        switchScene(actionEvent, "/view/customer-form.fxml");
+        try {
+            String customerName = name.getText();
+            String customerAddress = address.getText();
+            String customerNif = nif.getText();
+            String customerEmail = email.getText();
+            String customerType = type.getValue();
+            if (customerType == "Premium") {
+                controller.getData().saveCustomer(customerName, customerAddress, customerNif, customerEmail, false);
+            } else {
+                controller.getData().saveCustomer(customerName, customerAddress, customerNif, customerEmail, true);
+            }
+            System.out.println("Cliente añadido con éxito");
+        } catch (NumberFormatException e) {
+            System.out.println("Error al convertir datos a números.");
+            // Manejar el error de conversión
+        } catch (Exception e) {
+            System.out.println("Error inesperado: " + e.getMessage());
+
+        }
+
+    }
+
+    public void onClickSwitchCustomerScene(ActionEvent event) throws IOException {
+        switchScene(event, "/view/customer-menu.fxml");
+
+    }
+
+    @FXML
+    public void onClickListCustomerButton(ActionEvent actionEvent) throws IOException{
+        List<Customer> customerList = controller.getData().getCustomerList();
+        List<String> customerStringList = new ArrayList<>();
+        for (Customer customer: customerList) {
+            customerStringList.add(customer.toString());
+        }
+        ListView<String> listView = new ListView<String>(FXCollections.observableArrayList(customerStringList));
+
+        StackPane root = new StackPane();
+        root.getChildren().add(listView);
+        Scene scene = new Scene(root, 640, 480);
+        Stage stage = new Stage();
+        stage.setTitle(" Lista de Clientes ");
         stage.setScene(scene);
         stage.show();
     }
