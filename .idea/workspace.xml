@@ -4,6 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
+<<<<<<< HEAD
     <list default="true" id="8a3faa8d-8936-48be-b29a-ad92afc366fc" name="Changes" comment="Merge branch 'develop' of https://github.com/crobledor92/JavaFX-H2CN into develop&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml&#10;#&#9;src/main/java/controller/Controller.java&#10;#&#9;src/main/java/controller/ItemController.java&#10;#&#9;src/main/resources/view/item-menu-view.fxml">
       <change afterPath="$PROJECT_DIR$/src/main/resources/view/order-by-customer.fxml" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/src/main/resources/view/order-form.fxml" afterDir="false" />
@@ -14,7 +15,17 @@
       <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_28_12_2023_12_36__Changes_.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/model/Order.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Order.java" afterDir="false" />
+=======
+    <list default="true" id="8a3faa8d-8936-48be-b29a-ad92afc366fc" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/resources/view/customer-form.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_28_12_2023_11_29__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_28_12_2023_11_29__Changes_.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_28_12_2023_12_36_[Changes]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_28_12_2023_12_36__Changes_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
+>>>>>>> bbf279aa242812cfb405053163f95c57ad00ecda
       <change beforePath="$PROJECT_DIR$/src/main/java/view/GestionOS.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/GestionOS.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/view/customer-menu.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/customer-menu.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,9 +49,6 @@
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
-  <component name="ProblemsViewState">
-    <option name="selectedTabId" value="CurrentFile" />
-  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 4
 }</component>
@@ -56,10 +64,15 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "git-widget-placeholder": "develop",
+<<<<<<< HEAD
     "last_opened_file_path": "C:/Users/bombe/Downloads/DAM/3/POO/H2CN/JavaFX-H2CN",
     "project.structure.last.edited": "Global Libraries",
     "project.structure.proportion": "0.0",
     "project.structure.side.proportion": "0.46064815"
+=======
+    "last_opened_file_path": "C:/Develop/JavaFX-H2CN/src/main/resources/view/item-menu-view.fxml",
+    "two.files.diff.last.used.file": "C:/Develop/JavaFX-H2CN/src/main/resources/view/item-menu-view.fxml"
+>>>>>>> bbf279aa242812cfb405053163f95c57ad00ecda
   }
 }]]></component>
   <component name="RecentsManager">
@@ -83,6 +96,27 @@
       <updated>1703669940059</updated>
     </task>
     <servers />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/model/DAO/customer/MySQLCustomerDAO.java</url>
+          <line>58</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/model/DAO/customer/MySQLCustomerDAO.java</url>
+          <line>46</line>
+          <option name="timeStamp" value="5" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/model/DAO/customer/MySQLCustomerJpaDAO.java</url>
+          <line>25</line>
+          <option name="timeStamp" value="6" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

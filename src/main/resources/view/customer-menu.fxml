@@ -11,8 +11,8 @@
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
     <Label text="Opciones para los Clientes" />
-    <Button onAction="#addCustomer" text="Añadir cliente" />
-    <Button onAction="#showCustomers" text="Mostrar Clientes" />
+    <Button fx:id="customerAddButton" onAction="#handleAddCustomer" text="Añadir cliente" />
+    <Button fx:id="getCustomerButton" onAction="#onClickListCustomerButton" text="Mostrar Clientes" />
     <AnchorPane>
         <Button fx:id="comebackButton" layoutX="90.0" onAction="#onClickComebackScene" text="Volver" AnchorPane.rightAnchor="0.0"/>
     </AnchorPane>
