@@ -182,7 +182,6 @@ public class Order
                 "shippingCost: " + shippingCost() + '\n' +
                 "full price: " + ((item.getPrice() * quantity) + shippingCost()) + '\n' +
                 "date: " + date + '\n' +
-                "is sent: " + isSent + '\n' +
-                " ----------------------------";
+                "is sent: " + isSent + '\n';
     }
 }
