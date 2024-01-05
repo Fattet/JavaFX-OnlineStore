@@ -18,7 +18,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import model.Customer;
 import model.Item;
@@ -478,23 +480,26 @@ public class GestionOS
             }
 
             @FXML
+            private VBox ordersContainer;
+
+            @FXML
             private TextArea ordersTextArea;
 
             @FXML
             public void onClickListOrdersByCustomerButton (ActionEvent event){
                 String email = code.getText();
                 List<Order> orderList = controller.getData().getOrdersList();
-                StringBuilder ordersStringBuilder = new StringBuilder();
+                List<String> orderListToString = new ArrayList<>();
 
                 for (Order order : orderList) {
                     if (order.getCustomer().getEmail().equalsIgnoreCase(email)) {
-                        ordersStringBuilder.append(order.toString()).append("\n");
+                        orderListToString.add(orderList.toString());
                     }
                 }
-                ListView<String> listView = new ListView<String>(FXCollections.observableArrayList(ordersStringBuilder.toString()));
 
-                //Muestra los pedidos en el area especificada con TextArea
-                ordersTextArea.setText(String.valueOf(listView));
+                ListView<String> listView = new ListView<String>(FXCollections.observableArrayList(orderListToString));
+
+                ordersContainer.getChildren().add(listView);
             }
 
             public void switchListPendingOrdersbyCustomerScene (ActionEvent event) throws IOException {
