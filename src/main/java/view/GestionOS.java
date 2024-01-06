@@ -3,9 +3,8 @@ package view;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Arrays;
-import java.util.Objects;
-import java.util.Scanner;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 
 import controller.Controller;
 import javafx.collections.FXCollections;
@@ -91,8 +90,12 @@ public class GestionOS {
     private TextField prepTimeField;
 
     @FXML
-    public void handleAddItem(ActionEvent actionEvent) throws IOException {
+    public void onClickSwitchAddItemScene(ActionEvent actionEvent) throws IOException {
         switchScene(actionEvent, "/view/item-form.fxml", "Añadir artículo - OnlineStore");
+    }
+
+    @FXML
+    public void handleAddItem(ActionEvent actionEvent) throws IOException {
         try {
             String itemCode = codeField.getText();
             String itemDescription = descriptionField.getText();
@@ -100,25 +103,25 @@ public class GestionOS {
             float itemShippingCost = Float.parseFloat(shippingCostField.getText());
             int itemPrepTime = Integer.parseInt(prepTimeField.getText());
             controller.getData().saveItem(itemCode, itemDescription, itemPrice, itemShippingCost, itemPrepTime);
-            System.out.println("Articulo añadido con éxito");
+            showAlert(AlertType.INFORMATION, "Información", "Artículo añadido con éxito");
+            onClickSwitchItemScene(actionEvent);
         } catch (NumberFormatException e) {
             System.out.println("Error al convertir datos a números.");
+            showAlert(AlertType.ERROR, "Error", "Algún valor numérico es incorrecto, vuelva a intentarlo");
             // Manejar el error de conversión
         } catch (Exception e) {
             System.out.println("Error inesperado: " + e.getMessage());
-
+            showAlert(AlertType.ERROR, "Error", "Ha habido un error tratando de añadir un nuevo artículo");
         }
-
     }
 
     @FXML
     public void onClickSwitchItemScene(ActionEvent event) throws IOException {
         switchScene(event, "/view/item-menu-view.fxml", "Gestión de artículos - OnlineStore");
-
     }
 
     @FXML
-    public void onClickListItemsButton(ActionEvent actionEvent) throws IOException {
+    public void onClickListItemsButton() throws IOException {
         List<Item> itemList = controller.getData().getItemList();
         List<String> itemStringList = new ArrayList<>();
         for (Item item : itemList) {
@@ -130,7 +133,7 @@ public class GestionOS {
         root.getChildren().add(listView);
         Scene scene = new Scene(root, 640, 480);
         Stage stage = new Stage();
-        stage.setTitle(" Lista de artículos ");
+        stage.setTitle(" Lista de artículos - OnlineStore");
         stage.setScene(scene);
         stage.show();
     }
@@ -162,33 +165,34 @@ public class GestionOS {
     @FXML
     private ComboBox<String> typeField;
 
+
+    public void onClickSwitchAddCustomerScene(ActionEvent actionEvent) throws IOException {
+        switchScene(actionEvent, "/view/customer-form.fxml", "Añadir cliente - OnlineStore");
+    }
     @FXML
     public void handleAddCustomer(ActionEvent actionEvent) throws IOException {
-        switchScene(actionEvent, "/view/customer-form.fxml", "Añadir cliente - OnlineStore");
         try {
             String customerName = nameField.getText();
             String customerAddress = addressField.getText();
             String customerNif = nifField.getText();
             String customerEmail = emailField.getText();
             String customerType = typeField.getValue();
-            if (customerType == "Premium") {
-                controller.getData().saveCustomer(customerName, customerAddress, customerNif, customerEmail, false);
-            } else {
+            if (customerType.equals("Premium")) {
                 controller.getData().saveCustomer(customerName, customerAddress, customerNif, customerEmail, true);
+            } else {
+                controller.getData().saveCustomer(customerName, customerAddress, customerNif, customerEmail, false);
             }
-            System.out.println("Cliente añadido con éxito");
-
+            showAlert(AlertType.INFORMATION, "Información", "Cliente añadido con éxito");
+            onClickSwitchCustomerScene(actionEvent);
         } catch (NumberFormatException e) {
-            System.out.println("Error al convertir datos a números.");
-            // Manejar el error de conversión
+            showAlert(AlertType.ERROR, "Error", "Algún valor numérico es incorrecto, vuelva a intentarlo");
         } catch (Exception e) {
-            System.out.println("Error inesperado: " + e.getMessage());
-
+            showAlert(AlertType.ERROR, "Error", "Ha habido un error tratando de añadir un nuevo cliente");
         }
     }
 
     @FXML
-    public void onClickListCustomerButton(ActionEvent actionEvent) throws IOException {
+    public void onClickListCustomerButton() {
         List<Customer> customerList = controller.getData().getCustomerList();
         List<String> customerStringList = new ArrayList<>();
         for (Customer customer : customerList) {
@@ -206,7 +210,7 @@ public class GestionOS {
     }
 
     @FXML
-    public void onClickListStdCustomerButton(ActionEvent actionEvent) throws IOException {
+    public void onClickListStdCustomerButton()  {
         List<Customer> customerList = controller.getData().getCustomerList();
 
         List<String> customerStringList = new ArrayList<>();
@@ -227,7 +231,7 @@ public class GestionOS {
     }
 
     @FXML
-    public void onClickListPremiumCustomerButton(ActionEvent actionEvent) throws IOException {
+    public void onClickListPremiumCustomerButton() {
         List<Customer> customerList = controller.getData().getCustomerList();
 
         List<String> customerStringList = new ArrayList<>();
@@ -273,10 +277,12 @@ public class GestionOS {
     @FXML
     private TextField orderQuantityField;
 
+    public void onClickSwitchAddOrderScene(ActionEvent actionEvent) throws IOException {
+        switchScene(actionEvent, "/view/order-form.fxml", "Añadir pedido - OnlineStore");
+    }
+
     @FXML
     public void handleAddOrder(ActionEvent actionEvent) throws IOException {
-
-        switchScene(actionEvent, "/view/order-form.fxml", "Añadir pedido - OnlineStore");
         try {
             String customerEmail = customerEmailField.getText();
             String itemCode = itemCodeField.getText();
@@ -289,24 +295,36 @@ public class GestionOS {
 
             controller.getData().saveOrder(customer, item, quantity);
 
-            System.out.println("Pedido añadido con éxito");
-
+            showAlert(AlertType.INFORMATION, "Información", "Pedido añadido con éxito");
+            onClickComebackSceneOrders(actionEvent);
         } catch (DuplicateOrderIdException e) {
-            throw new RuntimeException(e);
+            showAlert(AlertType.ERROR, "Error", "Ha habido un error tratando de añadir un nuevo cliente");
         }
     }
 
     @FXML
-    public void switchListOrdersbyCustomerScene(ActionEvent event) throws IOException {
-        switchScene(event, "/view/order-list.fxml", "Mostrar pedidos - OnlineStore");
+    public void switchListOrdersScene(ActionEvent event) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/view/order-list.fxml"));
+        Parent newRoot = fxmlLoader.load();
+
+        Stage newStage = new Stage();
+        newStage.setTitle("Mostrar pedidos - OnlineStore");
+
+        Scene newScene = new Scene(newRoot, 640, 480);
+        newStage.setScene(newScene);
+
+        newStage.show();
     }
 
     @FXML
     private VBox ordersContainer;
 
     @FXML
-    public void onClickListPendingOrdersButton(ActionEvent event) {
-        String email = codeField.getText();
+    private TextField emailSearchField;
+
+    @FXML
+    public void onClickListPendingOrdersButton() {
+        String email = emailSearchField.getText();
         List<Order> orderList = controller.getData().getOrdersList();
         List<String> orderListToString = new ArrayList<>();
 
@@ -332,8 +350,8 @@ public class GestionOS {
     }
 
     @FXML
-    public void onClickListSentOrdersButton(ActionEvent event) {
-        String email = codeField.getText();
+    public void onClickListSentOrdersButton() {
+        String email = emailSearchField.getText();
         List<Order> orderList = controller.getData().getOrdersList();
         List<String> orderListToString = new ArrayList<>();
 
@@ -361,7 +379,15 @@ public class GestionOS {
     @FXML
     public void onClickComebackSceneOrders(ActionEvent event) throws IOException {
         switchScene(event, "/view/order-menu.fxml", "Gestión de pedidos - OnlineStore");
+    }
 
+    //Alertas
+    private static void showAlert(AlertType type, String title, String content) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(content);
+        alert.showAndWait();
     }
 }
 

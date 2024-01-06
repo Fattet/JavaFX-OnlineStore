@@ -6,15 +6,15 @@
   <component name="ChangeListManager">
     <list default="true" id="134ec37e-46b7-472e-bee4-fa33e442c3d1" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/Customer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Customer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/model/Order.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Order.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/view/GestionOS.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/GestionOS.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/view/customer-form.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/customer-form.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/view/customer-menu.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/customer-menu.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/view/item-form.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/item-form.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/view/order-by-customer.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/order-list.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/view/item-menu-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/item-menu-view.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/view/order-form.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/order-form.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/view/order-list.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/order-list.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/view/order-menu.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/order-menu.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/view/pending-orders-by-customer.fxml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/view/sent-orders-by-customer.fxml" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

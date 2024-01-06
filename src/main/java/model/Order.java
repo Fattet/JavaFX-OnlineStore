@@ -167,20 +167,20 @@ public class Order
 
     @Override
     public String toString() {
-        boolean isSent = orderIsSent();
+        String status = orderIsSent() ? "Enviado" : "Pendiente";
 
-        return  "id: " + id + '\n' +
-                "CUSTOMER: NIF: " + customer.getNif() + '-' +
-                "Nombre: " + customer.getName() + '-' +
-                "email: " + customer.getEmail() + '-' +
+        return  "id: " + id + "  |  " +
+                "date: " + date + "  |  " +
+                "Estado: " + status + '\n' +
+                "CUSTOMER - NIF: " + customer.getNif() + "  |  " +
+                "Nombre: " + customer.getName() + "  |  " +
+                "email: " + customer.getEmail() + "  |  " +
                 "Dirección: " + customer.getAddress() + '\n' +
-                "ARTÍCULO: Código: " + item.getCode() + '-' +
-                "Descripción: " + item.getDescription() + '-' +
-                "Precio: " + item.getPrice() + '-' +
-                "Cantidad: " + quantity + '\n' +
-                "shippingCost: " + shippingCost() + '\n' +
-                "full price: " + ((item.getPrice() * quantity) + shippingCost()) + '\n' +
-                "date: " + date + '\n' +
-                "is sent: " + isSent + '\n';
+                "ARTÍCULO: Código: " + item.getCode() + "  |  " +
+                "Descripción: " + item.getDescription() + "  |  " +
+                "Precio: " + item.getPrice() + "  |  " +
+                "Precio envío: " + shippingCost() + '\n' +
+                "CANTIDAD: " + quantity + '\n' +
+                "PRECIO TOTAL TOTAL: " + ((item.getPrice() * quantity) + shippingCost()) + '\n';
     }
 }
