@@ -169,16 +169,15 @@ public class Order
     public String toString() {
         boolean isSent = orderIsSent();
 
-        return "<------------Order------------>" + '\n' +
-                "id: " + id + '\n' +
-                "customer NIF: " + customer.getNif() + '\n' +
-                "customer name: " + customer.getName() + '\n' +
-                "customer email: " + customer.getEmail() + '\n' +
-                "customer address: " + customer.getAddress() + '\n' +
-                "item code: " + item.getCode() + '\n' +
-                "item description: " + item.getDescription() + '\n' +
-                "item price: " + item.getPrice() + '\n' +
-                "quantity: " + quantity + '\n' +
+        return  "id: " + id + '\n' +
+                "CUSTOMER: NIF: " + customer.getNif() + '-' +
+                "Nombre: " + customer.getName() + '-' +
+                "email: " + customer.getEmail() + '-' +
+                "Dirección: " + customer.getAddress() + '\n' +
+                "ARTÍCULO: Código: " + item.getCode() + '-' +
+                "Descripción: " + item.getDescription() + '-' +
+                "Precio: " + item.getPrice() + '-' +
+                "Cantidad: " + quantity + '\n' +
                 "shippingCost: " + shippingCost() + '\n' +
                 "full price: " + ((item.getPrice() * quantity) + shippingCost()) + '\n' +
                 "date: " + date + '\n' +

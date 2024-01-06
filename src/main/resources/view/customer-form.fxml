@@ -7,20 +7,21 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.GestionOS">
     <children>
-        <TextField fx:id="name" layoutX="237.0" layoutY="51.0" prefHeight="27.0" prefWidth="146.0" />
-        <Label layoutX="125.0" layoutY="56.0" text="Nombre del cliente" />
-        <Label layoutX="176.0" layoutY="108.0" text="Dirección" />
-        <TextField fx:id="address" layoutX="237.0" layoutY="103.0" prefHeight="27.0" prefWidth="146.0" />
-        <Label layoutX="94.0" layoutY="164.0" text="Documento de identidad" />
-        <TextField fx:id="nif" layoutX="237.0" layoutY="158.0" prefHeight="27.0" prefWidth="146.0" />
-        <Label layoutX="127.0" layoutY="214.0" text="Correo electronico" />
-        <TextField fx:id="email" layoutX="237.0" layoutY="209.0" prefHeight="27.0" prefWidth="146.0" />
+        <TextField fx:id="name" layoutX="306.0" layoutY="37.0" prefHeight="27.0" prefWidth="146.0" />
+        <Label layoutX="189.0" layoutY="42.0" text="Nombre del cliente" />
+        <Label layoutX="240.0" layoutY="94.0" text="Dirección" />
+        <TextField fx:id="address" layoutX="306.0" layoutY="89.0" prefHeight="27.0" prefWidth="146.0" />
+        <Label layoutX="158.0" layoutY="149.0" text="Documento de identidad" />
+        <TextField fx:id="nif" layoutX="306.0" layoutY="144.0" prefHeight="27.0" prefWidth="146.0" />
+        <Label layoutX="191.0" layoutY="200.0" text="Correo electronico" />
+        <TextField fx:id="email" layoutX="306.0" layoutY="195.0" prefHeight="27.0" prefWidth="146.0" />
 
-        <Label layoutX="148.0" layoutY="265.0" text="Tipo de cliente" />
-        <ComboBox fx:id="type" layoutX="237.0" layoutY="260.0" prefHeight="27.0" prefWidth="146.0">
+        <Label layoutX="211.0" layoutY="251.0" text="Tipo de cliente" />
+        <ComboBox fx:id="type" layoutX="306.0" layoutY="246.0" prefHeight="27.0" prefWidth="146.0">
             <items>
                 <FXCollections fx:factory="observableArrayList">
                     <String fx:value="Premium" />
@@ -28,8 +29,9 @@
                 </FXCollections>
             </items>
         </ComboBox>
-        <Button layoutX="237.0" layoutY="323.0" mnemonicParsing="false" onAction="#handleAddCustomer" text="Añadir" />
-        <Button fx:id="comebackButton" layoutX="413.0" layoutY="323.0" onAction="#onClickSwitchCustomerScene" text="Volver a gestión de clientes" AnchorPane.rightAnchor="25.0" />
-      <Button fx:id="comebackButton1" layoutX="447.0" layoutY="287.0" onAction="#onClickComebackScene" text="Volver al inicio" />
+        <Button layoutX="281.0" layoutY="296.0" mnemonicParsing="false" onAction="#handleAddCustomer" text="Añadir" />
+        <Line endX="145.0" layoutX="306.0" layoutY="335.0" startX="-141.0" />
+        <Button fx:id="comebackButton" layoutX="163.0" layoutY="355.0" onAction="#onClickSwitchCustomerScene" text="Volver a gestión de clientes" />
+        <Button fx:id="comebackButton1" layoutX="358.0" layoutY="355.0" onAction="#onClickComebackScene" text="Volver al inicio" />
     </children>
 </AnchorPane>

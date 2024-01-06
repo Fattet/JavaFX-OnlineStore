@@ -4,17 +4,19 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.GestionOS">
     <children>
-        <TextField fx:id="customerEmailField" layoutX="196.0" layoutY="37.0" prefHeight="27.0" prefWidth="146.0" />
-        <Label layoutX="33.0" layoutY="51.0" text="Email del cliente" />
-        <Label layoutX="33.0" layoutY="97.0" text="Codigo del producto" />
-        <TextField fx:id="itemCodeField" layoutX="196.0" layoutY="83.0" prefHeight="27.0" prefWidth="146.0" />
-        <Label layoutX="33.0" layoutY="139.0" text="Cantidad" />
-        <TextField fx:id="orderQuantityField" layoutX="196.0" layoutY="125.0" prefHeight="27.0" prefWidth="146.0" />
-        <Button layoutX="243.0" layoutY="187.0" mnemonicParsing="false" onAction="#handleAddOrder" text="Validar" />
-        <Button fx:id="comebackButton" layoutX="244.0" layoutY="228.0" onAction="#onClickComebackSceneOrders" text="Volver" AnchorPane.rightAnchor="306.4" />
-        <Button layoutX="211.0" layoutY="265.0" onAction="#onClickComebackScene" text="Volver menú inicial" />
+        <TextField fx:id="customerEmailField" layoutX="308.0" layoutY="114.0" prefHeight="27.0" prefWidth="146.0" />
+        <Label layoutX="165.0" layoutY="119.0" text="Email del cliente" />
+        <Label layoutX="165.0" layoutY="165.0" text="Codigo del producto" />
+        <TextField fx:id="itemCodeField" layoutX="308.0" layoutY="160.0" prefHeight="27.0" prefWidth="146.0" />
+        <Label layoutX="165.0" layoutY="207.0" text="Cantidad" />
+        <TextField fx:id="orderQuantityField" layoutX="308.0" layoutY="202.0" prefHeight="27.0" prefWidth="146.0" />
+        <Button layoutX="274.0" layoutY="251.0" mnemonicParsing="false" onAction="#handleAddOrder" text="Añadir" />
+        <Line endX="145.0" layoutX="306.0" layoutY="335.0" startX="-141.0" />
+        <Button fx:id="comebackButton" layoutX="163.0" layoutY="355.0" onAction="#onClickSwitchCustomerScene" text="Volver a gestión de artículos" />
+        <Button fx:id="comebackButton1" layoutX="358.0" layoutY="355.0" onAction="#onClickComebackScene" text="Volver al inicio" />
     </children>
 </AnchorPane>
