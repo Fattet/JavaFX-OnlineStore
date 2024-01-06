@@ -5,18 +5,14 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Line?>
 
 <AnchorPane prefHeight="480.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.GestionOS">
     <children>
         <Label layoutX="115.0" layoutY="19.0" text="Introduce el email del cliente:" />
         <TextField fx:id="emailSearchField" layoutX="277.0" layoutY="14.0" prefHeight="27.0" prefWidth="252.0" />
-        <VBox fx:id="ordersContainer" layoutX="39.0" layoutY="51.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="259.0" prefWidth="562.0" />
-        <Line endX="196.0" layoutX="332.0" layoutY="356.0" startX="-219.0" />
-        <Button fx:id="comebackButton" layoutX="111.0" layoutY="366.0" onAction="#onClickComebackSceneOrders" text="Volver a gestión de pedidos" />
-        <Button fx:id="comebackButton1" layoutX="435.0" layoutY="366.0" onAction="#onClickComebackScene" text="Volver al inicio" />
-        <Button layoutX="111.0" layoutY="320.0" onAction="#onClickListSentOrdersButton" text="Buscar Pedidos enviados" />
-        <Button layoutX="371.0" layoutY="320.0" onAction="#onClickListPendingOrdersButton" text="Buscar Pedidos pendientes" />
+        <VBox fx:id="ordersContainer" layoutX="15.0" layoutY="51.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="346.0" prefWidth="609.0" />
+        <Button layoutX="107.0" layoutY="428.0" onAction="#onClickListSentOrdersButton" text="Buscar Pedidos enviados" />
+        <Button layoutX="371.0" layoutY="428.0" onAction="#onClickListPendingOrdersButton" text="Buscar Pedidos pendientes" />
 
 
     </children>
