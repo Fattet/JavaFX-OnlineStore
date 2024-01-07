@@ -4,8 +4,6 @@ import model.DAO.DAOFactory;
 import model.DAO.MySQLDAOFactory;
 import utils.DuplicateOrderIdException;
 
-import javax.persistence.EntityManagerFactory;
-import java.util.ArrayList;
 import java.util.List;
 
 public class Data

@@ -79,8 +79,7 @@ public abstract class Customer {
     @Override
     public String toString()
     {
-        return "<------------Customer------------->" + '\n' +
-                "name: " + name + '\n' +
+        return  "name: " + name + '\n' +
                 "address: " + address + '\n' +
                 "nif: " + nif + '\n' +
                 "email: " + email + '\n';

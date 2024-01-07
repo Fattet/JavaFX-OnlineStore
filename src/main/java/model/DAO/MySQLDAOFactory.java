@@ -1,12 +1,9 @@
 package model.DAO;
 
 import model.DAO.customer.CustomerDAO;
-import model.DAO.customer.MySQLCustomerDAO;
 import model.DAO.customer.MySQLCustomerJpaDAO;
 import model.DAO.item.ItemDAO;
-import model.DAO.item.MySQLItemDAO;
 import model.DAO.item.MySQLItemJpaDAO;
-import model.DAO.order.MySQLOrderDAO;
 import model.DAO.order.MySQLOrderJpaDAO;
 import model.DAO.order.OrderDAO;
 

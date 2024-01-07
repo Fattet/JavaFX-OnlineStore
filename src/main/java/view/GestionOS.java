@@ -1,383 +1,395 @@
 package view;
-import controller.Controller;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Arrays;
-import java.util.Objects;
-import java.util.Scanner;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+
+import controller.Controller;
+import javafx.collections.FXCollections;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
+import javafx.stage.Stage;
 import model.Customer;
 import model.Item;
 import model.Order;
 import utils.DuplicateOrderIdException;
 import utils.ValueIsEmptyException;
+import javafx.scene.control.ComboBox;
 
-public class GestionOS
-{
 
-    Scanner keyboard = new Scanner(System.in);
+public class GestionOS {
 
     Controller controller = new Controller();
 
+    // Método para cambiar escena
+    @FXML
+    protected void switchScene(ActionEvent event, String fxml, String title) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(fxml));
+        Parent newRoot = fxmlLoader.load();
 
-    /**
-     * 
-     */
-    void menu() {
-        boolean leave = false;
-        char action;
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setTitle(title);
+        Scene newScene = new Scene(newRoot, 640, 480);
 
-        do {
-            action = askManagement();
-            while (action == 'A') {
-                action = askManagement();
-            }
+        stage.setScene(newScene);
+    }
 
-            switch (action) {
-                case '1':
-                    action = askAction('1');
-                    while (action == 'A') {
-                        action = askAction('1');
-                    }
+    // Acciones del menú principal
+    @FXML
+    protected void handleItems(ActionEvent event) throws IOException {
+        switchScene(event, "/view/item-menu-view.fxml", "Gestión de artículos - OnlineStore");
+    }
 
-                    switch (action) {
-                        case '1':
-                            addItemHandler();
-                            break;
-                        case '2':
-                            List<Item> itemList = controller.getData().getItemList();
-                            System.out.println("\n<------------Lista de Artículos------------->");
-                            System.out.println(itemList);
-                            System.out.println("<----------------------------->");
-                            break;
-                        case '0':
-                            break;
-                    }
+    @FXML
+    protected void handleCustomers(ActionEvent event) throws IOException {
+        switchScene(event, "/view/customer-menu.fxml", "Gestión de clientes - OnlineStore");
+    }
 
-                    break;
-                case '2':
-                    action = askAction('2');
+    @FXML
+    protected void handleOrders(ActionEvent event) throws IOException {
+        switchScene(event, "/view/order-menu.fxml", "Gestión de pedidos - OnlineStore");
+    }
 
-                    while (action == 'A') {
-                        action = askAction('2');
-                    }
-
-                    switch (action) {
-                        case '1':
-                            addCustomerHandler(null);
-                            break;
-                        case '2':
-                            List<Customer> customerList = controller.getData().getCustomerList();
-                            if (customerList.isEmpty()) {
-                                System.out.println("\nNo se han encontrado clientes");
-                            } else {
-                                System.out.println("\n<------------Lista de Clientes------------->");
-                                System.out.println(customerList);
-                                System.out.println("<----------------------------->");
-                            }
-                            break;
-                        case '3':
-                            List<Customer> stdCustomerList = controller.getData().getStdCustomerList();
-                            if (stdCustomerList.isEmpty()) {
-                                System.out.println("\nNo se han encontrado clientes estándar");
-                            } else {
-                                System.out.println("\n<------------Lista de Clientes Estándar------------->");
-                                System.out.println(stdCustomerList);
-                                System.out.println("<----------------------------->");
-                            }
-                            break;
-                        case '4':
-                            List<Customer> premiumCustomerList = controller.getData().getPremiumCustomerList();
-                            if (premiumCustomerList.isEmpty()) {
-                                System.out.println("\nNo se han encontrado clientes premium");
-                            } else {
-                                System.out.println("\n<------------Lista de Clientes Premium------------->");
-                                System.out.println(premiumCustomerList);
-                                System.out.println("<----------------------------->");
-                            }
-                            break;
-                        case '0':
-                            break;
-                    }
-
-                    break;
-                case '3':
-                    action = askAction('3');
-
-                    while (action == 'A') {
-                        action = askAction('3');
-                    }
-
-                    switch (action) {
-                        case '1':
-                            addOrderHandler();
-                            break;
-                        case '2':
-                            List<Order> pendingOrders = showPendingOrdersHandler();
-                            if (pendingOrders.isEmpty()) {
-                                System.out.println("\nNo se han encontrado pedidos pendientes");
-                            } else {
-                                System.out.println("\n<---------Pedidos pendientes--------->");
-                                System.out.println(pendingOrders);
-                                System.out.println("<-------------------------------------->");
-                            }
-                            break;
-                        case '3':
-                            List<Order> sentOrders = showSentOrdersHandler();
-                            if (sentOrders.isEmpty()) {
-                                System.out.println("\nNo se han encontrado pedidos enviados");
-                            } else {
-                                System.out.println("\n<----------Pedidos enviados---------->");
-                                System.out.println(sentOrders);
-                                System.out.println("<-------------------------------------->");
-                            }
-                            break;
-                        case '4':
-                            deleteOrderHandler();
-                            break;
-                        case '0':
-                            break;
-                    }
-
-                    break;
-                case '0':
-                    leave = true;
-            }
-        } while (!leave);
+    // Método para vovler al menú principal
+    @FXML
+    public void onClickComebackScene(ActionEvent event) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(OnlineStore.class.getResource("main-menu-view.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 640, 480);
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setTitle(" Menú principal - OnlineStore");
+        stage.setScene(scene);
     }
 
 
-    char askManagement() {
-        String input;
-        char validatedInput;
+    //Acciones sobre artículos
+    @FXML
+    private TextField codeField;
 
-        System.out.println("¿Qué quiere gestionar?");
-        System.out.println("1. Artículo");
-        System.out.println("2. Cliente");
-        System.out.println("3. Pedido");
-        System.out.println("0. Salir de la aplicación");
+    @FXML
+    private TextField descriptionField;
 
-        input = keyboard.nextLine();
+    @FXML
+    private TextField priceField;
 
-        ArrayList<Integer> availableActions = new ArrayList<>(Arrays.asList(0, 1, 2, 3));
+    @FXML
+    private TextField shippingCostField;
 
-        validatedInput = validateInput(input, availableActions);
+    @FXML
+    private TextField prepTimeField;
 
-        return validatedInput;
+    @FXML
+    public void onClickSwitchAddItemScene(ActionEvent actionEvent) throws IOException {
+        switchScene(actionEvent, "/view/item-form.fxml", "Añadir artículo - OnlineStore");
     }
 
-    char askAction(char selectedManagement) {
-        String input;
-        char validatedInput;
-
-        if (selectedManagement == '1') {
-            System.out.println("¿Qué acción quiere tomar?");
-            System.out.println("1. Añadir artículo");
-            System.out.println("2. Mostrar artículo");
-            System.out.println("0. Volver al menú");
-
-            input = keyboard.nextLine();
-
-            ArrayList<Integer> availableActions = new ArrayList<>(Arrays.asList(0, 1, 2));
-
-            validatedInput = validateInput(input, availableActions);
-
-            return validatedInput;
-        } else if (selectedManagement == '2') {
-            System.out.println("¿Qué acción quiere tomar?");
-            System.out.println("1. Añadir cliente");
-            System.out.println("2. Mostrar todos los clientes");
-            System.out.println("3. Mostrar clientes estándar");
-            System.out.println("4. Mostrar clientes premium");
-            System.out.println("0. Volver al menú");
-
-            input = keyboard.nextLine();
-
-            ArrayList<Integer> availableActions = new ArrayList<>(Arrays.asList(0, 1, 2, 3, 4));
-
-            validatedInput = validateInput(input, availableActions);
-
-            return validatedInput;
-
-        } else {
-            System.out.println("¿Qué acción quiere tomar?");
-            System.out.println("1. Añadir pedido");
-            System.out.println("2. Mostrar pedidos pendientes");
-            System.out.println("3. Mostrar pedidos enviados");
-            System.out.println("4. Eliminar pedido");
-            System.out.println("0. Volver al menú");
-
-            input = keyboard.nextLine();
-
-            ArrayList<Integer> availableActions = new ArrayList<>(Arrays.asList(0, 1, 2, 3, 4));
-
-            validatedInput = validateInput(input, availableActions);
-
-            return validatedInput;
-        }
-    }
-
-    char validateInput (String input, ArrayList<Integer> availableActions) {
-
-
-        if (!availableActions.contains(Character.getNumericValue(input.charAt(0)))) {
-            System.out.println("Código incorrecto, vuelva a intentarlo");
-            return 'A';
-        }
-        return input.charAt(0);
-    }
-
-    String askField(String stringToPrint) {
-
-        System.out.println(stringToPrint);
-
-        return keyboard.nextLine();
-    }
-
-    void addItemHandler () {
+    @FXML
+    public void handleAddItem(ActionEvent actionEvent) throws IOException {
         try {
-            String code = askField("Introduzca código de artículo: ");
-            stringIsEmpty(code);
-            String description = askField("Introduzca descripción de artículo: ");
-            stringIsEmpty(description);
-            float price = Float.parseFloat((askField("Introduzca precio de artículo: ")));
-            float shippingCost = Float.parseFloat(askField("Introduzca precio de envío de artículo: "));
-            int prepTime = Integer.parseInt(askField("Introduzca tiempo de preparación de artículo: "));
-            //controller.getData().getItemsList().saveItem(code, description, price, shippingCost, prepTime);
-            controller.getData().saveItem(code, description, price, shippingCost, prepTime);
-
-        } catch (ValueIsEmptyException e) {
-            System.out.println(e.getMessage());
-            addItemHandler();
-        } catch (IllegalArgumentException e) {
-            System.out.println("Ha introducido un valor incorrecto, vuelva a intentarlo");
-            addItemHandler();
+            String itemCode = codeField.getText();
+            String itemDescription = descriptionField.getText();
+            float itemPrice = Float.parseFloat(priceField.getText());
+            float itemShippingCost = Float.parseFloat(shippingCostField.getText());
+            int itemPrepTime = Integer.parseInt(prepTimeField.getText());
+            controller.getData().saveItem(itemCode, itemDescription, itemPrice, itemShippingCost, itemPrepTime);
+            showAlert(AlertType.INFORMATION, "Información", "Artículo añadido con éxito");
+            onClickSwitchItemScene(actionEvent);
+        } catch (NumberFormatException e) {
+            System.out.println("Error al convertir datos a números.");
+            showAlert(AlertType.ERROR, "Error", "Algún valor numérico es incorrecto, vuelva a intentarlo");
+            // Manejar el error de conversión
+        } catch (Exception e) {
+            System.out.println("Error inesperado: " + e.getMessage());
+            showAlert(AlertType.ERROR, "Error", "Ha habido un error tratando de añadir un nuevo artículo");
         }
     }
 
-    void addCustomerHandler (String emailInput) {
-        try {
-            String name = askField("Introduzca nombre del cliente: ");
-            stringIsEmpty(name);
-            String address = askField("Introduzca dirección del cliente: ");
-            stringIsEmpty(address);
-            String nif = askField("Introduzca nif del cliente: ");
-            stringIsEmpty(nif);
-            String email;
-//            String email = askField("Introduzca email del cliente: ");
-//            System.out.println(email);
-//            stringIsEmpty(email);
-            if(emailInput == null){
-                email = askField("Introduzca email del cliente: ");
-            }else{
-                email = emailInput;
+    @FXML
+    public void onClickSwitchItemScene(ActionEvent event) throws IOException {
+        switchScene(event, "/view/item-menu-view.fxml", "Gestión de artículos - OnlineStore");
+    }
+
+    @FXML
+    public void onClickListItemsButton() throws IOException {
+        List<Item> itemList = controller.getData().getItemList();
+        List<String> itemStringList = new ArrayList<>();
+        for (Item item : itemList) {
+            itemStringList.add(item.toString());
+        }
+        ListView<String> listView = new ListView<String>(FXCollections.observableArrayList(itemStringList));
+
+        StackPane root = new StackPane();
+        root.getChildren().add(listView);
+        Scene scene = new Scene(root, 640, 480);
+        Stage stage = new Stage();
+        stage.setTitle(" Lista de artículos - OnlineStore");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    public Item getItemByCode(String code) {
+        List<Item> itemList = controller.getData().getItemList();
+        for (Item item : itemList) {
+            if (item.getCode().equalsIgnoreCase(code)) {
+                return item;
             }
+        }
+        return null;
+    }
 
-            int isPremium = Integer.parseInt(askField("Presione 2 si se trata de un cliente premium, 1 si es standard: "));
 
-            if (isPremium == 2) {
-                controller.getData().saveCustomer(name, address, nif, email, true);
+    //Acciones sobre clientes
+    @FXML
+    private TextField nameField;
 
+    @FXML
+    private TextField addressField;
+
+    @FXML
+    private TextField nifField;
+
+    @FXML
+    private TextField emailField;
+
+    @FXML
+    private ComboBox<String> typeField;
+
+
+    public void onClickSwitchAddCustomerScene(ActionEvent actionEvent) throws IOException {
+        switchScene(actionEvent, "/view/customer-form.fxml", "Añadir cliente - OnlineStore");
+    }
+    @FXML
+    public void handleAddCustomer(ActionEvent actionEvent) throws IOException {
+        try {
+            String customerName = nameField.getText();
+            String customerAddress = addressField.getText();
+            String customerNif = nifField.getText();
+            String customerEmail = emailField.getText();
+            String customerType = typeField.getValue();
+            if (customerType.equals("Premium")) {
+                controller.getData().saveCustomer(customerName, customerAddress, customerNif, customerEmail, true);
             } else {
-                controller.getData().saveCustomer(name, address, nif, email, false);
+                controller.getData().saveCustomer(customerName, customerAddress, customerNif, customerEmail, false);
             }
-        } catch (ValueIsEmptyException e) {
-            System.out.println(e.getMessage());
-            addCustomerHandler(emailInput);
-        }
-    }
-    public void stringIsEmpty(String nameInput) throws ValueIsEmptyException {
-        if(nameInput.isEmpty()) {
-            throw new ValueIsEmptyException("El campo no puede estar vacío, vuelva a intentarlo");
+            showAlert(AlertType.INFORMATION, "Información", "Cliente añadido con éxito");
+            onClickSwitchCustomerScene(actionEvent);
+        } catch (NumberFormatException e) {
+            showAlert(AlertType.ERROR, "Error", "Algún valor numérico es incorrecto, vuelva a intentarlo");
+        } catch (Exception e) {
+            showAlert(AlertType.ERROR, "Error", "Ha habido un error tratando de añadir un nuevo cliente");
         }
     }
 
-   void addOrderHandler() {
-    try {
-        // Pedir información para el pedido
-        String email = askField("Introduzca el email del cliente relacionado al pedido: ");
-        stringIsEmpty(email);
-        Customer customer = controller.getData().getCustomerByEmail(email);
+    @FXML
+    public void onClickListCustomerButton() {
+        List<Customer> customerList = controller.getData().getCustomerList();
+        List<String> customerStringList = new ArrayList<>();
+        for (Customer customer : customerList) {
+            customerStringList.add(customer.toString());
+        }
+        ListView<String> listView = new ListView<String>(FXCollections.observableArrayList(customerStringList));
 
-        if (customer == null) {
-            System.out.println("No se ha encontrado ningún cliente con este e-mail, desea crearlo?");
-            int reuseEmail = Integer.parseInt(askField("Presione 1 si quiere crearlo, 0 si desa volver al menú: "));
-            if (reuseEmail == 0) {
-                return;
+        StackPane root = new StackPane();
+        root.getChildren().add(listView);
+        Scene scene = new Scene(root, 640, 480);
+        Stage stage = new Stage();
+        stage.setTitle(" Lista de Clientes ");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    @FXML
+    public void onClickListStdCustomerButton()  {
+        List<Customer> customerList = controller.getData().getCustomerList();
+
+        List<String> customerStringList = new ArrayList<>();
+        for (Customer customer : customerList) {
+            if (customer.customerType().equals("S")) {
+                customerStringList.add(customer.toString());
             }
-            addCustomerHandler(email);
-            customer = controller.getData().getCustomerByEmail(email);
         }
+        ListView<String> listView = new ListView<String>(FXCollections.observableArrayList(customerStringList));
 
-        String itemCode = askField("Introduzca el código del artículo relacionado al pedido: ");
-        stringIsEmpty(itemCode);
-        Item item = controller.getData().getItemByCode(itemCode);
+        StackPane root = new StackPane();
+        root.getChildren().add(listView);
+        Scene scene = new Scene(root, 640, 480);
+        Stage stage = new Stage();
+        stage.setTitle(" Lista de Clientes Estándar");
+        stage.setScene(scene);
+        stage.show();
+    }
 
-        while (item == null) {
-            int returnVar = Integer.parseInt(askField("Presione 1 si quiere volver a introducir un código, 0 si desa volver al menú: "));
-            if (returnVar == 0) {
-                return;
+    @FXML
+    public void onClickListPremiumCustomerButton() {
+        List<Customer> customerList = controller.getData().getCustomerList();
+
+        List<String> customerStringList = new ArrayList<>();
+        for (Customer customer : customerList) {
+            if (customer.customerType().equals("P")) {
+                customerStringList.add(customer.toString());
             }
-            itemCode = askField("Código de artículo incorrecto, vuelva a intentarlo ");
-            item = controller.getData().getItemByCode(itemCode);
         }
+        ListView<String> listView = new ListView<String>(FXCollections.observableArrayList(customerStringList));
 
-        int quantity = Integer.parseInt(askField("Introduzca la cantidad de artículos del pedido: "));
-
-        controller.getData().saveOrder(customer, item, quantity);
-
-    } catch (ValueIsEmptyException | NumberFormatException e) {
-        System.out.println(e.getMessage());
-        addOrderHandler();
-    } catch (IllegalArgumentException e) {
-        System.out.println("Ha introducido un valor incorrecto, vuelva a intentarlo");
-        addOrderHandler();
-    } catch (DuplicateOrderIdException e) {
-        throw new RuntimeException(e);
-    }
-   }
-
-    void deleteOrderHandler() {
-        String id = askField("Introduzca número de identificación del pedido a eliminar: ");
-        boolean orderIsSent = controller.getData().orderIsSent(id);
-        if (orderIsSent) {
-            System.out.println("El pedido ya ha sido enviado y no puede eliminarse");
-        } else {
-            controller.getData().deleteOrder(id);
-        }
+        StackPane root = new StackPane();
+        root.getChildren().add(listView);
+        Scene scene = new Scene(root, 640, 480);
+        Stage stage = new Stage();
+        stage.setTitle(" Lista de Clientes Estándar");
+        stage.setScene(scene);
+        stage.show();
     }
 
-    List<Order> showPendingOrdersHandler() {
-        String input;
-        List<Order> pendingOrders = new ArrayList<>();
-
-        System.out.println("Introduzca el correo del cliente para mostrar sus pedidos pendientes o 0 para mostrarlos todos");
-        input = keyboard.nextLine();
-
-        if (Objects.equals(input, "0")) {
-            pendingOrders = controller.getData().getPendingOrdersList();
-        } else {
-            Customer customer = controller.getData().getCustomerByEmail(input);
-            pendingOrders = controller.getData().getPendingOrdersByCustomerList(customer);
+    public Customer getCustomerByEmail(String email) {
+        List<Customer> customerList = controller.getData().getCustomerList();
+        for (Customer customer : customerList) {
+            if (customer.getEmail().equalsIgnoreCase(email)) {
+                return customer;
+            }
         }
-        return pendingOrders;
+        return null;
     }
 
-    List<Order> showSentOrdersHandler() {
-        String input;
-        List<Order> sentOrders = new ArrayList<>();
+    @FXML
+    public void onClickSwitchCustomerScene(ActionEvent event) throws IOException {
+        switchScene(event, "/view/customer-menu.fxml", "Gestión de clientes - OnlineStore");
+    }
 
-        System.out.println("Introduzca el correo del cliente para mostrar sus pedidos enviados o 0 para mostrarlos todos");
-        input = keyboard.nextLine();
 
-        if (Objects.equals(input, "0")) {
-            sentOrders = controller.getData().getSentOrdersList();
-        } else {
-            Customer customer = controller.getData().getCustomerByEmail(input);
-            System.out.println(customer);
-            sentOrders = controller.getData().getSentOrdersByCustomerList(customer);
+    //Acciones sobre pedidos
+    @FXML
+    private TextField customerEmailField;
+
+    @FXML
+    private TextField itemCodeField;
+
+    @FXML
+    private TextField orderQuantityField;
+
+    public void onClickSwitchAddOrderScene(ActionEvent actionEvent) throws IOException {
+        switchScene(actionEvent, "/view/order-form.fxml", "Añadir pedido - OnlineStore");
+    }
+
+    @FXML
+    public void handleAddOrder(ActionEvent actionEvent) throws IOException {
+        try {
+            String customerEmail = customerEmailField.getText();
+            String itemCode = itemCodeField.getText();
+            int quantity = Integer.parseInt(orderQuantityField.getText());
+
+
+            Customer customer = getCustomerByEmail(customerEmail);
+            Item item = getItemByCode(itemCode);
+
+
+            controller.getData().saveOrder(customer, item, quantity);
+
+            showAlert(AlertType.INFORMATION, "Información", "Pedido añadido con éxito");
+            onClickComebackSceneOrders(actionEvent);
+        } catch (DuplicateOrderIdException e) {
+            showAlert(AlertType.ERROR, "Error", "Ha habido un error tratando de añadir un nuevo cliente");
         }
-        return sentOrders;
+    }
+
+    @FXML
+    public void switchListOrdersScene(ActionEvent event) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/view/order-list.fxml"));
+        Parent newRoot = fxmlLoader.load();
+
+        Stage newStage = new Stage();
+        newStage.setTitle("Mostrar pedidos - OnlineStore");
+
+        Scene newScene = new Scene(newRoot, 640, 480);
+        newStage.setScene(newScene);
+
+        newStage.show();
+    }
+
+    @FXML
+    private VBox ordersContainer;
+
+    @FXML
+    private TextField emailSearchField;
+
+    @FXML
+    public void onClickListPendingOrdersButton() {
+        String email = emailSearchField.getText();
+        List<Order> orderList = controller.getData().getOrdersList();
+        List<String> orderListToString = new ArrayList<>();
+
+        ordersContainer.getChildren().clear();
+
+        if (email.isEmpty()) {
+            for (Order order : orderList) {
+                if (!order.orderIsSent()) {
+                    orderListToString.add(order.toString());
+                }
+            }
+        } else {
+            for (Order order : orderList) {
+                if (order.getCustomer().getEmail().equalsIgnoreCase(email) && !order.orderIsSent()) {
+                    orderListToString.add(order.toString());
+                }
+            }
+        }
+
+        ListView<String> listView = new ListView<String>(FXCollections.observableArrayList(orderListToString));
+
+        ordersContainer.getChildren().add(listView);
+    }
+
+    @FXML
+    public void onClickListSentOrdersButton() {
+        String email = emailSearchField.getText();
+        List<Order> orderList = controller.getData().getOrdersList();
+        List<String> orderListToString = new ArrayList<>();
+
+        ordersContainer.getChildren().clear();
+
+        if (email.isEmpty()) {
+            for (Order order : orderList) {
+                if (order.orderIsSent()) {
+                    orderListToString.add(order.toString());
+                }
+            }
+        } else {
+            for (Order order : orderList) {
+                if (order.getCustomer().getEmail().equalsIgnoreCase(email) && order.orderIsSent()) {
+                    orderListToString.add(order.toString());
+                }
+            }
+        }
+
+        ListView<String> listView = new ListView<String>(FXCollections.observableArrayList(orderListToString));
+
+        ordersContainer.getChildren().add(listView);
+    }
+
+    @FXML
+    public void onClickComebackSceneOrders(ActionEvent event) throws IOException {
+        switchScene(event, "/view/order-menu.fxml", "Gestión de pedidos - OnlineStore");
+    }
+
+    //Alertas
+    private static void showAlert(AlertType type, String title, String content) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(content);
+        alert.showAndWait();
     }
 }
+
+
 

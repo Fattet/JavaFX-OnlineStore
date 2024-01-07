@@ -1,12 +1,10 @@
 package model;
 
 import javax.persistence.*;
-import org.hibernate.annotations.GenericGenerator;
+
 import utils.DuplicateOrderIdException;
 
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
-import java.util.Date;
 import java.util.UUID;
 
 @Entity
@@ -169,22 +167,20 @@ public class Order
 
     @Override
     public String toString() {
-        boolean isSent = orderIsSent();
+        String status = orderIsSent() ? "Enviado" : "Pendiente";
 
-        return "<------------Order------------>" + '\n' +
-                "id: " + id + '\n' +
-                "customer NIF: " + customer.getNif() + '\n' +
-                "customer name: " + customer.getName() + '\n' +
-                "customer email: " + customer.getEmail() + '\n' +
-                "customer address: " + customer.getAddress() + '\n' +
-                "item code: " + item.getCode() + '\n' +
-                "item description: " + item.getDescription() + '\n' +
-                "item price: " + item.getPrice() + '\n' +
-                "quantity: " + quantity + '\n' +
-                "shippingCost: " + shippingCost() + '\n' +
-                "full price: " + ((item.getPrice() * quantity) + shippingCost()) + '\n' +
-                "date: " + date + '\n' +
-                "is sent: " + isSent + '\n' +
-                " ----------------------------";
+        return  "id: " + id + "  |  " +
+                "date: " + date + "  |  " +
+                "Estado: " + status + '\n' +
+                "CUSTOMER - NIF: " + customer.getNif() + "  |  " +
+                "Nombre: " + customer.getName() + "  |  " +
+                "email: " + customer.getEmail() + "  |  " +
+                "Dirección: " + customer.getAddress() + '\n' +
+                "ARTÍCULO: Código: " + item.getCode() + "  |  " +
+                "Descripción: " + item.getDescription() + "  |  " +
+                "Precio: " + item.getPrice() + "  |  " +
+                "Precio envío: " + shippingCost() + '\n' +
+                "CANTIDAD: " + quantity + '\n' +
+                "PRECIO TOTAL TOTAL: " + ((item.getPrice() * quantity) + shippingCost()) + '\n';
     }
 }

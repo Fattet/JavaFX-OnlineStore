@@ -1,12 +1,8 @@
 package model.DAO.customer;
 
 import model.Customer;
-import model.Item;
-import model.PremiumCustomer;
-import model.StandardCustomer;
 
 import javax.persistence.*;
-import java.util.ArrayList;
 import java.util.List;
 
 

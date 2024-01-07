@@ -3,7 +3,6 @@ package model.DAO.item;
 import model.Item;
 
 import javax.persistence.*;
-import java.util.ArrayList;
 import java.util.List;
 
 public class MySQLItemJpaDAO implements ItemDAO{

@@ -82,6 +82,13 @@
             <version>${junit.version}</version>
             <scope>test</scope>
         </dependency>
+
+        <dependency>
+            <groupId>org.controlsfx</groupId>
+            <artifactId>controlsfx</artifactId>
+            <version>11.1.0</version> <!-- Ajusta la versión según la más reciente disponible -->
+        </dependency>
+
     </dependencies>
 
     <build>
